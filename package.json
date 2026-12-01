@@ -1,0 +1,9 @@
+{
+  "name": "aoc-2026",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {},
+  "dependencies": {}
+}
