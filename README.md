@@ -20,4 +20,8 @@ Create the file `input.txt` and paste aoc puzzle input
 
 Run part A or B
 
-`bun run a.ts`
+`bun run a.ts < test.txt`
+
+-or-
+
+`bun run a.ts < input.txt`
