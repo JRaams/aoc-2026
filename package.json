@@ -5,5 +5,7 @@
     "@types/bun": "latest"
   },
   "peerDependencies": {},
-  "dependencies": {}
+  "dependencies": {
+    "z3-solver": "^5.5.0"
+  }
 }
