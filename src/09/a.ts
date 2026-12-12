@@ -1,12 +1,11 @@
 const txt = await Bun.stdin.text();
 
-const grid = txt
+type Grid = string[][];
+
+const input: Grid = txt
   .trim()
   .split("\n")
   .map((x) => x.trim().split(""));
-
-const height = grid.length;
-const width = grid[0].length;
 
 const openings: Record<string, string[]> = {
   "|": ["top", "bottom"],
@@ -26,7 +25,7 @@ const directions = [
   { dir: "left", opposite: "right", dy: 0, dx: -1 },
 ];
 
-function findCandidates(y: number, x: number): string[] {
+function findCandidates(grid: Grid, y: number, x: number): string[] {
   return candidates.filter((tile) =>
     directions.every(({ dir, opposite, dy, dx }) => {
       const ny = y + dy;
@@ -46,27 +45,30 @@ function findCandidates(y: number, x: number): string[] {
   );
 }
 
-function tryConstruct(): boolean {
-  let madeChange = false;
+function deduce(input: Grid): Grid {
+  const grid = structuredClone(input);
 
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const c = grid[y][x];
-      if (c !== ".") continue;
+  let changed = true;
+  while (changed) {
+    changed = false;
 
-      const options = findCandidates(y, x);
+    for (let y = 0; y < grid.length; y++)
+      for (let x = 0; x < grid[0].length; x++) {
+        if (grid[y][x] !== ".") continue;
 
-      if (options.length === 1) {
-        grid[y][x] = options[0];
-        madeChange = true;
+        const options = findCandidates(grid, y, x);
+
+        if (options.length === 1) {
+          grid[y][x] = options[0];
+          changed = true;
+        }
       }
-    }
   }
 
-  return madeChange;
+  return grid;
 }
 
-function printTime(): number {
+function printTime(grid: Grid): number {
   const cost: Record<string, number> = {
     "|": 2,
     "-": 3,
@@ -78,8 +80,8 @@ function printTime(): number {
 
   let totalTime = 0;
 
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[0].length; x++) {
       const c = grid[y][x];
 
       const time = cost[c] ?? 0;
@@ -93,6 +95,8 @@ function printTime(): number {
   return totalTime;
 }
 
-while (tryConstruct()) {}
+const newGrid = deduce(input);
 
-console.log(printTime());
+const result = printTime(newGrid);
+
+console.log(result);
